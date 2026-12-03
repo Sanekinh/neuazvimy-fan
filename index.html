@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>неуяZVимый — Official Fan Page</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+nav {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #252525;
+    letter-spacing: 3px;
+}
+nav span {
+    color: #ff5000;
+}
+.hero {
+    padding: 100px 8%;
+    background: radial-gradient(ellipse at right,
+        #631a08, #151010, #090909);
+}
+.hero h1 {
+    font-size: clamp(45px, 9vw, 110px);
+    margin: 15px 0;
+    letter-spacing: -3px;
+}
+.label {
+    color: #ff5000;
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+.hero p {
+    color: #999;
+    font-size: 19px;
+}
+button, .button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #ff5000;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+button:hover, .button:hover {
+    box-shadow: 0 0 30px #ff500077;
+    transform: translateY(-3px);
+}
+section {
+    padding: 35px 8%;
+}
+.track {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: #141414;
+    padding: 25px;
+    margin-bottom: 15px;
+    border: 1px solid #252525;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+.track:hover {
+    border-color: #ff5000;
+    background: #1d1510;
+}
+.cover {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #971e00, #111);
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    border-radius: 8px;
+}
+.info {
+    flex: 1;
+    min-width: 0;
+}
+.info h2 {
+    margin: 0;
+}
+.info p {
+    color: #777;
+}
+.wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 45px;
+    overflow: hidden;
+}
+.wave i {
+    width: 3px;
+    flex-shrink: 0;
+    background: #777;
+    border-radius: 2px;
+}
+.track:hover .wave i {
+    background: #ff5000;
+}
+.like {
+    background: #252525;
+}
+.like.active {
+    background: #ff5000;
+}
+footer {
+    color: #666;
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid #252525;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <b>НЕУЯ<span>ZV</span>ИМЫЙ</b>
+    <span>FAN PROJECT</span>
+</nav>
+
+<div class="hero">
+    <div class="label">UNDERGROUND MUSIC</div>
+    <h1>неуяZVимый</h1>
+    <p>Музыка. Андеграунд. Независимое звучание.</p>
+    <a class="button" href="#tracks">Дискография ↓</a>
+    <a class="button"
+       href="https://soundcloud.com/search?q=неуяZVимый"
+       target="_blank" rel="noopener noreferrer">
+       SoundCloud ↗
+    </a>
+</div>
+
+<section id="tracks">
+    <div class="label">DISCOGRAPHY</div>
+    <h1>Популярные треки</h1>
+
+    <div class="track">
+        <div class="cover">01</div>
+        <div class="info">
+            <h2>rot</h2>
+            <p>неуяZVимый · 0:50 · 89 прослушиваний</p>
+            <div class="wave"></div>
+        </div>
+        <button class="like" onclick="like(this)">♡ 5</button>
+    </div>
+
+    <div class="track">
+        <div class="cover">02</div>
+        <div class="info">
+            <h2>груз200</h2>
+            <p>неуяZVимый · 1:10 · 1067 прослушиваний</p>
+            <div class="wave"></div>
+        </div>
+        <button class="like" onclick="like(this)">♡ 5</button>
+    </div>
+
+    <div class="track">
+        <div class="cover">03</div>
+        <div class="info">
+            <h2>style</h2>
+            <p>неуяZVимый · 1:20</p>
+            <div class="wave"></div>
+        </div>
+        <button class="like" onclick="like(this)">♡</button>
+    </div>
+</section>
+
+<footer>
+    2026 · неуяZVимый<br><br>
+    Неофициальный фан-проект
+</footer>
+
+<script>
+document.querySelectorAll('.wave').forEach(wave => {
+    for (let i = 0; i < 180; i++) {
+        const bar = document.createElement('i');
+        bar.style.height = (8 + Math.random() * 37) + 'px';
+        wave.appendChild(bar);
+    }
+});
+
+function like(button) {
+    button.classList.toggle('active');
+    const active = button.classList.contains('active');
+    button.innerText = active ? '♥' : '♡';
+}
+</script>
+
+</body>
+</html>
