@@ -3,223 +3,746 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>неуяZVимый — Official Fan Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>неуяZVимый — Fan Archive</title>
+
 <style>
+:root {
+    --red: #ff4535;
+    --bg: #09090b;
+    --panel: #141417;
+    --muted: #89898f;
+}
+
 * {
     box-sizing: border-box;
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    background: #090909;
-    color: white;
-    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
 }
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
 nav {
-    padding: 25px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 7%;
+    border-bottom: 1px solid #222;
+    background: #09090bee;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.links {
+    display: flex;
+    gap: 25px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+.links a:hover {
+    color: var(--red);
+}
+
+.hero {
+    position: relative;
+    min-height: 500px;
+    padding: 110px 7% 90px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 85% 50%,
+        #681715 0%, #230c10 35%, transparent 70%);
+}
+
+.hero::before {
+    content: 'ZV';
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    font-size: clamp(250px, 42vw, 650px);
+    font-weight: 900;
+    letter-spacing: -40px;
+    color: #ffffff04;
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+}
+
+.tag {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 9.5vw, 145px);
+    letter-spacing: -0.07em;
+    line-height: 1;
+    margin: 28px 0 15px;
+    animation: appear .8s ease;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 27px;
+    border-radius: 7px;
+    border: 1px solid var(--red);
+    color: white;
+    background: var(--red);
+    font-weight: bold;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px #ff453535;
+}
+
+.btn.secondary {
+    background: transparent;
+    border-color: #494949;
+}
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 0 7%;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 0 0 80px;
+}
+
+.stat {
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid #232326;
+    border-radius: 12px;
+}
+
+.stat strong {
+    display: block;
+    font-size: clamp(22px, 4vw, 48px);
+    margin-bottom: 8px;
+}
+
+.stat small {
+    color: var(--muted);
+}
+
+section {
+    margin-bottom: 80px;
+    scroll-margin-top: 110px;
+}
+
+.section-head {
     display: flex;
     justify-content: space-between;
-    border-bottom: 1px solid #252525;
-    letter-spacing: 3px;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 28px;
 }
-nav span {
-    color: #ff5000;
+
+h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: -1.5px;
+    margin: 14px 0 0;
 }
-.hero {
-    padding: 100px 8%;
-    background: radial-gradient(ellipse at right,
-        #631a08, #151010, #090909);
-}
-.hero h1 {
-    font-size: clamp(45px, 9vw, 110px);
-    margin: 15px 0;
-    letter-spacing: -3px;
-}
-.label {
-    color: #ff5000;
-    letter-spacing: 5px;
-    font-size: 13px;
-}
-.hero p {
-    color: #999;
-    font-size: 19px;
-}
-button, .button {
-    display: inline-block;
-    padding: 14px 28px;
-    background: #ff5000;
+
+select {
+    background: #17171a;
     color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    text-decoration: none;
-    font-size: 15px;
-    transition: 0.3s;
+    border: 1px solid #343438;
+    padding: 12px;
+    border-radius: 7px;
 }
-button:hover, .button:hover {
-    box-shadow: 0 0 30px #ff500077;
-    transform: translateY(-3px);
-}
-section {
-    padding: 35px 8%;
-}
-.track {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    background: #141414;
+
+.player {
+    border: 1px solid #262626;
     padding: 25px;
-    margin-bottom: 15px;
-    border: 1px solid #252525;
-    border-radius: 12px;
-    transition: 0.3s;
+    border-radius: 14px;
+    background: linear-gradient(125deg, #201012, #141417);
 }
-.track:hover {
-    border-color: #ff5000;
-    background: #1d1510;
-}
-.cover {
-    width: 90px;
-    height: 90px;
-    flex-shrink: 0;
-    background: linear-gradient(135deg, #971e00, #111);
-    display: grid;
-    place-items: center;
-    font-size: 35px;
+
+.player iframe {
+    display: block;
+    border: 0;
+    width: 100%;
     border-radius: 8px;
 }
-.info {
-    flex: 1;
-    min-width: 0;
+
+.player p {
+    color: var(--muted);
+    line-height: 1.6;
 }
-.info h2 {
-    margin: 0;
+
+.player-placeholder {
+    min-height: 180px;
+    display: grid;
+    place-content: center;
+    text-align: center;
 }
-.info p {
-    color: #777;
-}
-.wave {
-    display: flex;
+
+.track {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
     align-items: center;
-    gap: 3px;
-    height: 45px;
+    gap: 24px;
+    padding: 22px;
+    border: 1px solid #242428;
+    border-radius: 12px;
+    background: var(--panel);
+    margin-bottom: 12px;
+    transition: .25s;
+    animation: appear .5s ease both;
+}
+
+.track:hover {
+    border-color: #7d332c;
+    background: #1c1517;
+    transform: translateY(-2px);
+}
+
+.cover {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    font-size: 30px;
+    font-weight: 900;
+    background:
+        repeating-linear-gradient(
+        45deg, transparent 0px,
+        transparent 7px, #ffffff06 8px),
+        linear-gradient(135deg, #651918, #171012);
+    color: #ff6555;
+}
+
+.track-name {
+    font-size: 21px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.track-meta {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 9px 0 15px;
+}
+
+.bar {
+    height: 3px;
+    background: #333338;
+    border-radius: 5px;
     overflow: hidden;
 }
-.wave i {
-    width: 3px;
-    flex-shrink: 0;
-    background: #777;
-    border-radius: 2px;
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #661712, var(--red));
+    border-radius: 5px;
 }
-.track:hover .wave i {
-    background: #ff5000;
+
+.track-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
-.like {
-    background: #252525;
+
+.heart, .listen {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #38383c;
+    background: #202024;
+    color: white;
+    border-radius: 50%;
+    font-size: 20px;
+    transition: .2s;
 }
-.like.active {
-    background: #ff5000;
+
+.heart:hover, .listen:hover {
+    color: var(--red);
+    border-color: var(--red);
 }
+
+.heart.active {
+    background: #4a1818;
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.note {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #777;
+    line-height: 1.6;
+}
+
 footer {
-    color: #666;
+    padding: 45px 7%;
     text-align: center;
-    padding: 40px;
+    color: #737378;
     border-top: 1px solid #252525;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer b {
+    color: #ddd;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 650px) {
+    nav {
+        padding: 20px 5%;
+    }
+
+    .links {
+        gap: 12px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .hero {
+        padding: 65px 5%;
+        min-height: 380px;
+    }
+
+    .container {
+        padding: 0 5%;
+    }
+
+    .stats {
+        gap: 7px;
+        margin-bottom: 50px;
+    }
+
+    .stat {
+        padding: 15px 9px;
+    }
+
+    .stat small {
+        font-size: 10px;
+    }
+
+    .track {
+        grid-template-columns: 55px 1fr;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .track-actions {
+        grid-column: 2;
+    }
+
+    .track-name {
+        font-size: 17px;
+    }
+
+    .section-head {
+        align-items: start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <nav>
-    <b>НЕУЯ<span>ZV</span>ИМЫЙ</b>
-    <span>FAN PROJECT</span>
+    <a class="logo" href="#">N / <span>ZV</span></a>
+    <div class="links">
+        <a href="#tracks">ТРЕКИ</a>
+        <a href="#player">СЛУШАТЬ</a>
+    </div>
 </nav>
 
-<div class="hero">
-    <div class="label">UNDERGROUND MUSIC</div>
-    <h1>неуяZVимый</h1>
-    <p>Музыка. Андеграунд. Независимое звучание.</p>
-    <a class="button" href="#tracks">Дискография ↓</a>
-    <a class="button"
-       href="https://soundcloud.com/search?q=неуяZVимый"
-       target="_blank" rel="noopener noreferrer">
-       SoundCloud ↗
-    </a>
-</div>
-<section>
-    <div class="label">SOUNDCLOUD PLAYER</div>
-    <h1>Слушать неуяZVимый</h1>
+<header class="hero">
+    <div class="tag">FAN ARCHIVE / 2026</div>
 
-    <iframe
-        width="100%"
-        height="450"
-        scrolling="no"
-        frameborder="0"
-        allow="autoplay"
-        style="border-radius: 12px;"
-        src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fneuyazvimyj-194695525&color=%23ff5000&auto_play=false&show_user=true&show_artwork=true">
-    </iframe>
+    <h1>неуя<span>ZV</span>имый</h1>
 
-    <a class="button"
-       href="https://soundcloud.com/neuyazvimyj-194695525/popular-tracks"
-       target="_blank"
-       rel="noopener noreferrer">
-        Открыть профиль SoundCloud
-    </a>
-</section>
-<section id="tracks">
-    <div class="label">DISCOGRAPHY</div>
-    <h1>Популярные треки</h1>
+    <p>Дискография исполнителя</p>
 
-    <div class="track">
-        <div class="cover">01</div>
-        <div class="info">
-            <h2>rot</h2>
-            <p>неуяZVимый · 0:50 · 89 прослушиваний</p>
-            <div class="wave"></div>
+    <div class="buttons">
+        <a class="btn" href="#player">
+            ▶ Слушать
+        </a>
+
+        <a class="btn secondary"
+           href="https://soundcloud.com/neuyazvimyj-194695525"
+           target="_blank"
+           rel="noopener noreferrer">
+            SoundCloud ↗
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="stats">
+        <div class="stat">
+            <strong>07</strong>
+            <small>Треков в архиве</small>
         </div>
-        <button class="like" onclick="like(this)">♡ 5</button>
+
+        <div class="stat">
+            <strong>1 894</strong>
+            <small>Прослушивания</small>
+        </div>
+
+        <div class="stat">
+            <strong>37</strong>
+            <small>Лайков на SoundCloud</small>
+        </div>
     </div>
 
-    <div class="track">
-        <div class="cover">02</div>
-        <div class="info">
-            <h2>груз200</h2>
-            <p>неуяZVимый · 1:10 · 1067 прослушиваний</p>
-            <div class="wave"></div>
+    <section id="player">
+        <div class="section-head">
+            <div>
+                <div class="tag">01 / PLAYER</div>
+                <h2>Слушать</h2>
+            </div>
         </div>
-        <button class="like" onclick="like(this)">♡ 5</button>
-    </div>
 
-    <div class="track">
-        <div class="cover">03</div>
-        <div class="info">
-            <h2>style</h2>
-            <p>неуяZVимый · 1:20</p>
-            <div class="wave"></div>
+        <div class="player" id="playerBox">
+            <div class="player-placeholder">
+                <p>Официальный плеер SoundCloud</p>
+
+                <button class="btn" id="loadPlayer">
+                    ▶ Загрузить плеер
+                </button>
+
+                <p class="note">
+                    Плеер подключается к SoundCloud
+                    только после нажатия.
+                </p>
+            </div>
         </div>
-        <button class="like" onclick="like(this)">♡</button>
-    </div>
-</section>
+    </section>
+
+    <section id="tracks">
+
+        <div class="section-head">
+            <div>
+                <div class="tag">02 / DISCOGRAPHY</div>
+                <h2>Избранные треки</h2>
+            </div>
+
+            <select id="sort" aria-label="Сортировка треков">
+                <option value="featured">Избранное</option>
+                <option value="views">По прослушиваниям</option>
+                <option value="likes">По лайкам</option>
+                <option value="name">По названию</option>
+            </select>
+        </div>
+
+        <div id="trackList"></div>
+
+        <p class="note">
+            Статистика взята с предоставленных
+            скриншотов SoundCloud.
+            Полосы показывают относительное
+            количество прослушиваний.
+            Лайки на этом сайте сохраняются
+            только в браузере посетителя.
+        </p>
+
+    </section>
+
+</main>
 
 <footer>
-    2026 · неуяZVимый<br><br>
-    Неофициальный фан-проект
+    <b>неуяZVимый / FAN ARCHIVE</b>
+    <br>
+    Неофициальный фан-проект · 2026
+    <br>
+    Музыка принадлежит её правообладателям.
+    <br>
+    <a href="https://soundcloud.com/neuyazvimyj-194695525"
+       target="_blank"
+       rel="noopener noreferrer">
+        SoundCloud ↗
+    </a>
 </footer>
 
 <script>
-document.querySelectorAll('.wave').forEach(wave => {
-    for (let i = 0; i < 180; i++) {
-        const bar = document.createElement('i');
-        bar.style.height = (8 + Math.random() * 37) + 'px';
-        wave.appendChild(bar);
-    }
-});
+const profile =
+    'https://soundcloud.com/neuyazvimyj-194695525';
 
-function like(button) {
-    button.classList.toggle('active');
-    const active = button.classList.contains('active');
-    button.innerText = active ? '♥' : '♡';
+const tracks = [
+    {
+        id: 'style',
+        name: 'style',
+        artist: 'неуяZVимый',
+        duration: '1:20',
+        views: 231,
+        likes: 8
+    },
+    {
+        id: 'dmc',
+        name: 'DMC SEASON (prod.GraveMan)',
+        artist: 'неуяZVимый',
+        duration: '2:11',
+        views: 180,
+        likes: 5
+    },
+    {
+        id: 'bodhi',
+        name: 'bodhi',
+        artist: 'неуяZVимый',
+        duration: '2:06',
+        views: 146,
+        likes: 7
+    },
+    {
+        id: 'pain',
+        name: 'дистрибутор боли (prod.GraveMan)',
+        artist: 'неуяZVимый',
+        duration: '0:42',
+        views: 106,
+        likes: 4
+    },
+    {
+        id: 'mycelium',
+        name: 'mycelium',
+        artist: 'Грибничество + неуяZVимый',
+        duration: '1:27',
+        views: 75,
+        likes: 3
+    },
+    {
+        id: 'gruz200',
+        name: 'груз200',
+        artist: 'неуяZVимый',
+        duration: '1:10',
+        views: 1067,
+        likes: 5
+    },
+    {
+        id: 'rot',
+        name: 'rot',
+        artist: 'неуяZVимый',
+        duration: '0:50',
+        views: 89,
+        likes: 5
+    }
+];
+
+let favorites = {};
+
+try {
+    favorites = JSON.parse(
+        localStorage.getItem('nzv-favorites') || '{}'
+    ) || {};
+} catch {
+    favorites = {};
 }
+
+function renderTracks() {
+    const mode = document.getElementById('sort').value;
+    const list = [...tracks];
+
+    if (mode === 'views') {
+        list.sort((a, b) => b.views - a.views);
+    }
+
+    if (mode === 'likes') {
+        list.sort((a, b) => b.likes - a.likes);
+    }
+
+    if (mode === 'name') {
+        list.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    const container = document.getElementById('trackList');
+    container.replaceChildren();
+
+    list.forEach((track, index) => {
+        const card = document.createElement('article');
+        card.className = 'track';
+
+        const cover = document.createElement('div');
+        cover.className = 'cover';
+        cover.textContent = String(index + 1).padStart(2, '0');
+
+        const info = document.createElement('div');
+
+        const name = document.createElement('div');
+        name.className = 'track-name';
+        name.textContent = track.name;
+
+        const meta = document.createElement('div');
+        meta.className = 'track-meta';
+        meta.textContent =
+            track.artist + ' · ' +
+            track.duration + ' · ' +
+            track.views.toLocaleString('ru-RU') +
+            ' просл. · ♡ ' + track.likes;
+
+        const bar = document.createElement('div');
+        bar.className = 'bar';
+
+        const fill = document.createElement('div');
+        fill.className = 'bar-fill';
+        fill.style.width = (track.views / 1067 * 100) + '%';
+
+        bar.append(fill);
+        info.append(name, meta, bar);
+
+        const actions = document.createElement('div');
+        actions.className = 'track-actions';
+
+        const listen = document.createElement('a');
+        listen.className = 'listen';
+        listen.textContent = '↗';
+        listen.title = 'Найти трек на SoundCloud';
+        listen.href = 'https://soundcloud.com/search/sounds?q=' +
+            encodeURIComponent(track.artist + ' ' + track.name);
+        listen.target = '_blank';
+        listen.rel = 'noopener noreferrer';
+
+        const heart = document.createElement('button');
+        heart.className = 'heart';
+
+        function updateHeart() {
+            const active = Boolean(favorites[track.id]);
+            heart.classList.toggle('active', active);
+            heart.textContent = active ? '♥' : '♡';
+            heart.setAttribute('aria-pressed', String(active));
+            heart.setAttribute('aria-label', 'Лайк: ' + track.name);
+        }
+
+        heart.addEventListener('click', () => {
+            favorites[track.id] = !favorites[track.id];
+
+            try {
+                localStorage.setItem(
+                    'nzv-favorites',
+                    JSON.stringify(favorites)
+                );
+            } catch {}
+
+            updateHeart();
+        });
+
+        updateHeart();
+
+        actions.append(listen, heart);
+        card.append(cover, info, actions);
+        container.append(card);
+    });
+}
+
+document.getElementById('sort')
+    .addEventListener('change', renderTracks);
+
+document.getElementById('loadPlayer')
+    .addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+
+        frame.title = 'SoundCloud Player';
+        frame.height = '450';
+        frame.allow = 'autoplay';
+        frame.referrerPolicy = 'no-referrer';
+
+        frame.src =
+            'https://w.soundcloud.com/player/?url=' +
+            encodeURIComponent(profile) +
+            '&color=%23ff4535' +
+            '&auto_play=false' +
+            '&show_user=true' +
+            '&show_artwork=true';
+
+        document.getElementById('playerBox')
+            .replaceChildren(frame);
+    });
+
+renderTracks();
 </script>
 
 </body>
